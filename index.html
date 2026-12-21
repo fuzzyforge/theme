@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FuzzyForge Theme — Shared Design System &amp; Docs Skin</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--ff-font-sans);
+      background: var(--ff-bg);
+      color: var(--ff-text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 48px 20px 72px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 42px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ff-text); font-weight: 800; font-size: 1.1rem; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(95deg, #fff 0%, var(--ff-amber-bright) 50%, var(--ff-sky) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    p.lead { color: var(--ff-muted); margin: 0 0 36px; max-width: 680px; }
+    h2 { font-size: 1.15rem; margin: 32px 0 14px; color: var(--ff-text); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .swatch {
+      background: var(--ff-surface);
+      border: 1px solid var(--ff-border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: var(--ff-font-mono);
+      font-size: 0.76rem;
+    }
+    .swatch-color { height: 42px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 8px; }
+    .swatch span { display: block; color: var(--ff-muted); margin-top: 2px; }
+    pre {
+      background: var(--ff-surface);
+      border: 1px solid var(--ff-border);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: var(--ff-font-mono);
+      font-size: 0.8rem;
+      color: #e4e4ec;
+    }
+    a.link { color: var(--ff-sky); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+    a.link:hover { color: var(--ff-amber-bright); }
+  </style>
+</head>
+<body class="ff-eclipse-bg">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://fuzzyforge.org/">
+        <img src="logo.svg" alt="FuzzyForge" width="36" height="36" />
+        <span>FuzzyForge Theme</span>
+      </a>
+      <a class="link" href="https://github.com/fuzzyforge/theme" target="_blank" rel="noreferrer">GitHub →</a>
+    </header>
+
+    <h1>Shared Design System &amp; Docs Skin</h1>
+    <p class="lead">
+      Single source of truth for the dark-first visual identity used across
+      <strong>fuzzyforge.org</strong>, <strong>Katalog</strong>, <strong>Fluks</strong>, and upcoming FuzzyForge projects.
+    </p>
+
+    <h2>Palette</h2>
+    <div class="swatches">
+      <div class="swatch"><div class="swatch-color" style="background:#0a0a0f"></div>--ff-bg<span>#0a0a0f</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#13131a"></div>--ff-surface<span>#13131a</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#1b1b25"></div>--ff-surface-2<span>#1b1b25</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#f59e0b"></div>--ff-amber<span>#f59e0b</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#fbbf24"></div>--ff-amber-bright<span>#fbbf24</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#38bdf8"></div>--ff-sky<span>#38bdf8</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#a78bfa"></div>--ff-violet<span>#a78bfa</span></div>
+    </div>
+
+    <h2>Yupiik Minisite Integration</h2>
+    <pre>&lt;customHead&gt;&lt;![CDATA[&lt;link rel="stylesheet" href="https://theme.fuzzyforge.org/minisite.css"&gt;]]&gt;&lt;/customHead&gt;
+&lt;customScripts&gt;&lt;![CDATA[&lt;script src="https://theme.fuzzyforge.org/minisite-lang-switch.js"&gt;&lt;/script&gt;]]&gt;&lt;/customScripts&gt;</pre>
+
+    <h2>Web App / PWA Tokens</h2>
+    <pre>&lt;link rel="stylesheet" href="https://theme.fuzzyforge.org/tokens.css" /&gt;</pre>
+  </div>
+</body>
+</html>
