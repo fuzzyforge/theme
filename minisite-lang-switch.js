@@ -63,9 +63,48 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initLangSwitch);
-  } else {
+  function initReleaseBadge() {
+    var badge = document.querySelector('.brand-side');
+    if (!badge) return;
+    var host = window.location.hostname || '';
+    var match = host.match(/^([a-z0-9-]+)\.fuzzyforge\.org$/i);
+    if (!match) return;
+    var repo = match[1].toLowerCase();
+    var isFr = /\/fr(\/|$)/.test(window.location.pathname || '');
+    var cacheKey = 'ff_rel_' + repo;
+
+    function applyTag(tag) {
+      if (!tag) return;
+      badge.textContent = isFr ? 'FR · ' + tag : tag;
+    }
+
+    try {
+      var cached = sessionStorage.getItem(cacheKey);
+      if (cached) {
+        applyTag(cached);
+        return;
+      }
+    } catch (e) {}
+
+    fetch('https://api.github.com/repos/fuzzyforge/' + repo + '/releases/latest')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && data.tag_name) {
+          try { sessionStorage.setItem(cacheKey, data.tag_name); } catch (e) {}
+          applyTag(data.tag_name);
+        }
+      })
+      .catch(function () {});
+  }
+
+  function init() {
     initLangSwitch();
+    initReleaseBadge();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
 })();
