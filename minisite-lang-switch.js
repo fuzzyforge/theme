@@ -95,9 +95,20 @@
     fetch('https://api.github.com/repos/fuzzyforge/' + repo + '/releases/latest')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
-        if (data && data.tag_name) {
-          try { sessionStorage.setItem(cacheKey, data.tag_name); } catch (e) {}
-          applyTag(data.tag_name);
+        if (data && data.tag_name) return data.tag_name;
+        return fetch('https://api.github.com/repos/fuzzyforge/' + repo + '/releases?per_page=1')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (list) {
+            if (Array.isArray(list) && list.length > 0 && list[0].tag_name) return list[0].tag_name;
+            return fetch('https://api.github.com/repos/fuzzyforge/' + repo + '/tags?per_page=1')
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (tags) { return Array.isArray(tags) && tags.length > 0 ? tags[0].name : null; });
+          });
+      })
+      .then(function (tag) {
+        if (tag) {
+          try { sessionStorage.setItem(cacheKey, tag); } catch (e) {}
+          applyTag(tag);
         }
       })
       .catch(function () {});
