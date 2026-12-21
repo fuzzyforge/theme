@@ -113,6 +113,24 @@
   color: #b45309;
 }
 
+.brand-incubating {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+  background: rgba(167, 139, 250, 0.16);
+  border: 1px solid rgba(167, 139, 250, 0.5);
+  color: var(--ff-violet);
+}
+
+:root[data-theme='light'] .brand-incubating {
+  color: #6d28d9;
+}
+
 /* Header buttons & language toggle */
 .icon-btn {
   border-radius: var(--radius-sm);

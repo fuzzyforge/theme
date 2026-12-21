@@ -76,6 +76,12 @@
     function applyTag(tag) {
       if (!tag) return;
       badge.textContent = isFr ? 'FR · ' + tag : tag;
+      if (/^v?0\./.test(tag) && badge.parentNode && !badge.parentNode.querySelector('.brand-incubating')) {
+        var inc = document.createElement('span');
+        inc.className = 'brand-incubating';
+        inc.textContent = 'Incubating';
+        badge.insertAdjacentElement('afterend', inc);
+      }
     }
 
     try {
