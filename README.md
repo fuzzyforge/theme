@@ -9,6 +9,7 @@ Shared dark-first design tokens and **Yupiik Minisite** documentation skin for a
 | `tokens.css` | `https://theme.fuzzyforge.org/tokens.css` | CSS custom properties & cosmic eclipse backdrop for React/Vite PWAs |
 | `minisite.css` | `https://theme.fuzzyforge.org/minisite.css` | Dark-first skin for `yupiik-tools-maven-plugin` documentation sites |
 | `minisite-lang-switch.js` | `https://theme.fuzzyforge.org/minisite-lang-switch.js` | EN ↔ FR toggle + dark mode default for Yupiik Minisite |
+| `logo.svg` / `logo.png` | `https://theme.fuzzyforge.org/logo.png` | Official FuzzyForge emblem (SVG + 128×128 PNG for email signatures & non-SVG consumers) |
 
 ## Usage in a Yupiik Minisite (`*-doc/pom.xml`)
 
