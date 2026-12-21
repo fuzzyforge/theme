@@ -114,7 +114,24 @@
       .catch(function () {});
   }
 
+  function initFavicon() {
+    var logo = document.querySelector('.brand-logo');
+    var href = logo && logo.getAttribute('src') ? logo.getAttribute('src') : 'https://theme.fuzzyforge.org/logo.png';
+    var existing = document.querySelector('link[rel*="icon"]');
+    if (existing) {
+      existing.setAttribute('href', href);
+      if (href.endsWith('.svg')) existing.setAttribute('type', 'image/svg+xml');
+    } else {
+      var link = document.createElement('link');
+      link.rel = 'icon';
+      link.href = href;
+      if (href.endsWith('.svg')) link.type = 'image/svg+xml';
+      document.head.appendChild(link);
+    }
+  }
+
   function init() {
+    initFavicon();
     initLangSwitch();
     initReleaseBadge();
   }
